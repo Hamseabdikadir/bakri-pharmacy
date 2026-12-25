@@ -1,7 +1,7 @@
 // Bakri Pharmacy configuration. Use the Project URL (without /rest/v1)
 // and the Publishable key. Never put a Supabase Secret/service_role key here.
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://mwuhhyhelymkkcmrzxdn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_k9XSZSP82jggBu4RlXgVLQ_AIbdFISz";
 
 const ready = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_") &&
