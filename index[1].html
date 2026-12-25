@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakri Pharmacy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>Bakri Pharmacy</strong><small>Pharmacy Management</small></div>
+    <button id="logoutBtn" class="secondary hidden">Log out</button>
+  </header>
+
+  <main>
+    <section id="setupNotice" class="panel notice">
+      <h2>Connect your Supabase project</h2>
+      <p>Open <code>app.js</code> and enter your Supabase Project URL and Publishable key in the two settings at the top. Do not use a Secret or service-role key.</p>
+    </section>
+
+    <section id="authPanel" class="panel narrow">
+      <h1>Welcome</h1>
+      <p>Sign in to Bakri Pharmacy.</p>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" required autocomplete="username"></label>
+        <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+      <p class="muted">Create staff accounts through Supabase Authentication. Do not share passwords.</p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="welcome"><div><h1>Dashboard</h1><p id="userLabel" class="muted"></p></div><span class="pill">USD ($)</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="inventory">Medicines</button>
+        <button class="tab" data-tab="sales">Record sale</button>
+      </nav>
+
+      <section id="inventoryTab" class="panel">
+        <div class="section-head"><h2>Medicine inventory</h2><button id="exportBtn" class="secondary">Export Excel CSV</button></div>
+        <form id="medicineForm" class="form-grid">
+          <label>Medicine name<input id="medName" required></label>
+          <label>Country of origin<input id="origin"></label>
+          <label>Category<select id="category"></select></label>
+          <label>Quantity<input id="quantity" type="number" min="0" step="1" value="0" required></label>
+          <label>Expiry date<input id="expiry" type="date"></label>
+          <label>Purchase price ($)<input id="purchase" type="number" min="0" step="0.01" required></label>
+          <label>Selling price ($)<input id="selling" readonly></label>
+          <button type="submit">Save medicine</button>
+        </form>
+        <div class="section-head search-head"><h3>Registered medicines</h3><input id="search" placeholder="Search medicines..."></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Category</th><th>Qty</th><th>Expiry</th><th>Purchase</th><th>Selling</th></tr></thead><tbody id="medicineRows"></tbody></table></div>
+        <p id="inventoryMessage" class="message"></p>
+      </section>
+
+      <section id="salesTab" class="panel hidden">
+        <h2>Record a sale</h2>
+        <form id="saleForm" class="form-grid">
+          <label>Medicine<select id="saleMedicine" required></select></label>
+          <label>Quantity sold<input id="saleQuantity" type="number" min="1" step="1" value="1" required></label>
+          <button type="submit">Record sale</button>
+        </form>
+        <p id="saleMessage" class="message"></p>
+        <p class="muted">The app records the sale and reduces the available quantity.</p>
+      </section>
+    </section>
+  </main>
+  <footer>Bakri Pharmacy · Blue & White · USD</footer>
+  <script src="app.js"></script>
+</body>
+</html>
